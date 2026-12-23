@@ -378,7 +378,7 @@ if uploaded is not None:
                         st.image(Image.open(resolved), use_container_width=True)
                     else:
                         st.markdown(
-                            f'<div class="gallery-placeholder">Citra galeri tidak disertakan di repo<br><code>{ref_name}</code></div>',
+                            f'<div class="gallery-placeholder"><code>{ref_name}</code></div>',
                             unsafe_allow_html=True,
                         )
 
