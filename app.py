@@ -76,6 +76,31 @@ st.markdown("""
         margin: 14px 0 10px 0;
     }
 
+    .metric-card {
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 14px;
+        padding: 14px 16px;
+        min-height: 92px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .metric-label {
+        font-size: 0.82rem;
+        color: #94a3b8;
+        margin-bottom: 6px;
+    }
+
+    .metric-value {
+        font-size: clamp(1.15rem, 1.8vw, 1.75rem);
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
     .dist-title {
         font-size: 0.92rem;
         font-weight: 600;
@@ -146,6 +171,22 @@ st.markdown("""
         height: 100%;
         border-radius: 999px;
         background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+    }
+
+    .gallery-placeholder {
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px dashed rgba(148, 163, 184, 0.28);
+        border-radius: 12px;
+        padding: 20px 14px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 12px;
+        margin: 6px 0 8px 0;
+    }
+
+    .gallery-placeholder code {
+        color: #7dd3fc;
+        font-size: 11px;
     }
 
     .disclaimer-note {
@@ -275,10 +316,22 @@ if uploaded is not None:
 
     with col_m:
         st.markdown('<div class="section-title">Ringkasan Hasil Retrieval</div>', unsafe_allow_html=True)
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Skor Tertinggi", f"{best_score:.3f}")
-        m2.metric("Rata-rata Top-K", f"{avg_score:.3f}")
-        m3.metric("Kelas Dominan", dominant_class)
+        m1, m2, m3 = st.columns([1, 1, 1.35], gap="medium")
+        with m1:
+            st.markdown(
+                f'<div class="metric-card"><div class="metric-label">Skor Tertinggi</div><div class="metric-value">{best_score:.3f}</div></div>',
+                unsafe_allow_html=True,
+            )
+        with m2:
+            st.markdown(
+                f'<div class="metric-card"><div class="metric-label">Rata-rata Top-K</div><div class="metric-value">{avg_score:.3f}</div></div>',
+                unsafe_allow_html=True,
+            )
+        with m3:
+            st.markdown(
+                f'<div class="metric-card"><div class="metric-label">Kelas Dominan</div><div class="metric-value">{dominant_class}</div></div>',
+                unsafe_allow_html=True,
+            )
 
         st.markdown('<div class="dist-title">Distribusi Kelas pada Top-K:</div>', unsafe_allow_html=True)
         d_cols = st.columns(len(CLASSES), gap="medium")
@@ -318,11 +371,16 @@ if uploaded is not None:
             with cols[col_i]:
                 with st.container(border=True):
                     st.markdown(f'<span class="rank-pill">RANK #{rank_num}</span>', unsafe_allow_html=True)
-                    resolved = resolve_image_path(db_paths[idx])
+                    raw_ref = db_paths[idx] if idx < len(db_paths) else ""
+                    ref_name = Path(str(raw_ref)).name if str(raw_ref) else f"item_{idx}"
+                    resolved = resolve_image_path(raw_ref)
                     if resolved is not None:
                         st.image(Image.open(resolved), use_container_width=True)
                     else:
-                        st.warning("Gambar tidak dapat dimuat")
+                        st.markdown(
+                            f'<div class="gallery-placeholder">Citra galeri tidak disertakan di repo<br><code>{ref_name}</code></div>',
+                            unsafe_allow_html=True,
+                        )
 
                     st.markdown(f"""
                         <div style="margin-top: 8px;">{badge_html}</div>
