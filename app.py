@@ -271,7 +271,7 @@ st.markdown("""
 <div class="hero-box">
     <div class="hero-badge">CONTENT-BASED IMAGE RETRIEVAL • DEEP LEARNING</div>
     <div class="hero-title">Sistem CBIR Citra Medis Paru-Paru</div>
-    <p class="hero-sub">Chest X-ray similarity search based on <b>ResNet-50</b> feature extraction and <b>Cosine Similarity</b> measurement.</b>.</p>
+    <p class="hero-sub">Chest X-ray similarity search based on <b>ResNet-50</b> feature extraction and <b>Cosine Similarity</b> measurement</b>.</p>
 </div>
 """, unsafe_allow_html=True)
 
